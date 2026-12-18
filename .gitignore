@@ -1,0 +1,4 @@
+*.pt
+*.pth
+*.jpg.bak
+__pycache__/

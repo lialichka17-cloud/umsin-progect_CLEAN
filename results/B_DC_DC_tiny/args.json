@@ -1,0 +1,16 @@
+{
+    "roi_model": "DC_tiny",
+    "det_model": "DC",
+    "tracker": "sort",
+    "data_root": "/kaggle/working/data/dronecrowd",
+    "split": "val",
+    "flist": null,
+    "name": null,
+    "bbox_type": "sorted",
+    "allow_resize": false,
+    "cpu": false,
+    "out_dir": "/kaggle/working/results/B_DC_DC_tiny",
+    "debug": false,
+    "vis_conf_th": 0.3,
+    "obs_iou_th": 0.7
+}

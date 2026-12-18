@@ -1,0 +1,16 @@
+{
+    "roi_model": "ZeF20",
+    "det_model": "ZeF20",
+    "tracker": "sort",
+    "data_root": "/kaggle/working/data/zebrafish",
+    "split": "test",
+    "flist": "/kaggle/working/data/zebrafish/vis_ZF.txt",
+    "name": "vis_ZF",
+    "bbox_type": "sorted",
+    "allow_resize": false,
+    "cpu": false,
+    "out_dir": "/kaggle/working/results/B_vis_ZF",
+    "debug": true,
+    "vis_conf_th": 0.3,
+    "obs_iou_th": 0.7
+}

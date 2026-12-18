@@ -1,0 +1,56 @@
+{
+    "ROI_estimator": {
+        "weights": "/SegTrackDetect/weights/unetR18-ZebraFish.pt",
+        "in_size": [
+            160,
+            256
+        ],
+        "postprocess_args": {
+            "thresh": 0.5,
+            "sigmoid_included": true,
+            "dilate": true,
+            "k_size": 7
+        },
+        "preprocess_args": {
+            "h": 160,
+            "w": 256
+        }
+    },
+    "ROI_predictor": {
+        "module_name": "rois.predictor.SORT",
+        "class_name": "Sort",
+        "args": {
+            "max_age": 10,
+            "min_hits": 1,
+            "iou_threshold": 0.3,
+            "min_confidence": 0.3
+        },
+        "frame_delay": 3
+    },
+    "detector": {
+        "weights": "weights/yolov7t-ZebraFish.pt",
+        "in_size": [
+            160,
+            256
+        ],
+        "preprocess_args": {},
+        "postprocess_args": {
+            "conf_thresh": 0.01,
+            "iou_thresh": 0.65,
+            "multi_label": true,
+            "labels": [],
+            "merge": false,
+            "agnostic": false
+        },
+        "classes": [
+            "fish"
+        ],
+        "colors": [
+            [
+                206,
+                75,
+                25
+            ]
+        ]
+    }
+}

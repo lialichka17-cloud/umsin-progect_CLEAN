@@ -1,0 +1,56 @@
+{
+    "ROI_estimator": {
+        "weights": "/SegTrackDetect/weights/DroneCrowd-001-R18-384x640-best-loss.pt",
+        "in_size": [
+            384,
+            640
+        ],
+        "preprocess_args": {
+            "h": 384,
+            "w": 640
+        },
+        "postprocess_args": {
+            "thresh": 0.5,
+            "sigmoid_included": true,
+            "dilate": false,
+            "k_size": 7
+        }
+    },
+    "ROI_predictor": {
+        "module_name": "rois.predictor.SORT",
+        "class_name": "Sort",
+        "args": {
+            "max_age": 10,
+            "min_hits": 1,
+            "iou_threshold": 0.3,
+            "min_confidence": 0.3
+        },
+        "frame_delay": 3
+    },
+    "detector": {
+        "weights": "weights/004-DroneCrowd-yolov7-tiny-512x512-crops-only-multiple-scales-50ep-best.torchscript.pt",
+        "in_size": [
+            512,
+            512
+        ],
+        "preprocess_args": {},
+        "postprocess_args": {
+            "conf_thresh": 0.01,
+            "iou_thresh": 0.65,
+            "multi_label": true,
+            "labels": [],
+            "merge": true,
+            "agnostic": false
+        },
+        "classes": [
+            "human"
+        ],
+        "colors": [
+            [
+                73,
+                200,
+                147
+            ]
+        ]
+    }
+}
